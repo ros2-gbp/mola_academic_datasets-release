@@ -3,6 +3,9 @@ Changelog for package kitti_metrics_eval
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 
+3.2.0 (2026-12-29)
+------------------
+
 3.1.1 (2026-11-01)
 ------------------
 * Replace deprecated CPose3D::getHomogeneousMatrix(out) by the by-value overload
