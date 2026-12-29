@@ -44,11 +44,14 @@ kitti_metrics_eval/            # KITTI benchmark evaluation CLI tools
 ### `mola_input_kitti_dataset`
 - Reads KITTI odometry sequences (velodyne, stereo camera, ground-truth poses)
 - Key class: `KittiOdometryDataset` in `include/mola_input_kitti_dataset/`
-- Supports correction angle for LiDAR calibration
+- LiDAR elevation correction angle: param `vertical_angle_offset_deg`, else env
+  `MOLA_KITTI_VERTICAL_ANGLE_OFFSET_DEG`, else 0.205 deg (`0` = points as recorded)
 
 ### `mola_input_kitti360_dataset`
 - Reads KITTI-360 sequences (panoramic LiDAR, cameras, IMU, GPS)
 - Key class: `Kitti360Dataset`
+- Same LiDAR elevation correction as KITTI: param `vertical_angle_offset_deg`, else env
+  `MOLA_KITTI360_VERTICAL_ANGLE_OFFSET_DEG`, else 0.205 deg
 
 ### `mola_input_euroc_dataset`
 - Reads EuRoC MAV sequences (stereo camera, IMU)
@@ -74,6 +77,13 @@ kitti_metrics_eval/            # KITTI benchmark evaluation CLI tools
 - **C++ standard**: C++17
 - **Config**: `colcon_defaults.yaml` (symlink install, RelWithDebInfo)
 - **Platforms**: Linux Ubuntu 22.04/24.04, AMD64 and ARM64
+- **ABI and versions**: shared libraries get the SOVERSION `MAJOR.MINOR` of `package.xml`, so a
+  patch release must keep the ABI. Changing the layout of a public type (data members added,
+  removed or reordered, virtual functions) or an exported signature needs a minor bump
+  (`catkin_prepare_release --bump minor`): otherwise packages built against the previous patch
+  release load the new library and silently corrupt memory (e.g. a struct grown by the library
+  overruns the caller's stack copy).
+- **Compatibility gates:** when code is gated by a header check, feature macro or version test (`__has_include`, `*_HAS_*`, `MRPT_VERSION >= ...`) only so it builds against dependency versions already released in the active ROS 2 distros, add it to "Compatibility gates" below (gate, dependency, first version with it, date). About once a month, check whether every active (non-EOL) ROS 2 distro ships that version (`ros/rosdistro` `<distro>/distribution.yaml`, then the binary sync); once all do, delete the fallback code and the entry.
 
 ---
 
@@ -82,7 +92,7 @@ kitti_metrics_eval/            # KITTI benchmark evaluation CLI tools
 | Dependency | Purpose |
 |------------|---------|
 | **mola_kernel** | `RawDataSourceBase`, `OfflineDatasetSource` interfaces |
-| **MRPT** (≥2.1.0) | Observation types, poses, serialization |
+| **MRPT** (3.x, rosdistro `mrpt3`; 2.x is not supported) | Observation types, poses, serialization |
 | **mola_yaml** | YAML config parsing with variable expansion |
 
 ---
@@ -110,3 +120,10 @@ Dataset path and sequence are set via YAML variables, e.g.:
     base_dir: ${KITTI_BASE_DIR}
     sequence: '00'
 ```
+
+## Compatibility gates
+
+Last checked 2026-11-30, against the binary sync of humble, jazzy, kilted (active until its EOL is
+announced) and lyrical, and rosdistro for rolling (no synced binaries for its platform yet).
+
+None.
