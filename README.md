@@ -49,7 +49,6 @@ plug-and-play with any MOLA pipeline.
 | --- | --- | --- |
 | ROS 2 Humble (u22.04) | [![Build Status](https://build.ros2.org/job/Hdev__mola_academic_datasets__ubuntu_jammy_amd64/badge/icon)](https://build.ros2.org/job/Hdev__mola_academic_datasets__ubuntu_jammy_amd64/) | [![Version](https://img.shields.io/ros/v/humble/mola_academic_datasets)](https://index.ros.org/?search_packages=true&pkgs=mola_academic_datasets) |
 | ROS 2 Jazzy (u24.04) | [![Build Status](https://build.ros2.org/job/Jdev__mola_academic_datasets__ubuntu_noble_amd64/badge/icon)](https://build.ros2.org/job/Jdev__mola_academic_datasets__ubuntu_noble_amd64/) | [![Version](https://img.shields.io/ros/v/jazzy/mola_academic_datasets)](https://index.ros.org/?search_packages=true&pkgs=mola_academic_datasets) |
-| ROS 2 Kilted (u24.04) | [![Build Status](https://build.ros2.org/job/Kdev__mola_academic_datasets__ubuntu_noble_amd64/badge/icon)](https://build.ros2.org/job/Kdev__mola_academic_datasets__ubuntu_noble_amd64/) | [![Version](https://img.shields.io/ros/v/kilted/mola_academic_datasets)](https://index.ros.org/?search_packages=true&pkgs=mola_academic_datasets) |
 | ROS 2 Lyrical (u26.04) | [![Build Status](https://build.ros2.org/job/Ldev__mola_academic_datasets__ubuntu_resolute_amd64/badge/icon)](https://build.ros2.org/job/Ldev__mola_academic_datasets__ubuntu_resolute_amd64/) | [![Version](https://img.shields.io/ros/v/lyrical/mola_academic_datasets)](https://index.ros.org/?search_packages=true&pkgs=mola_academic_datasets) |
 | ROS 2 Rolling (u26.04) | [![Build Status](https://build.ros2.org/job/Rdev__mola_academic_datasets__ubuntu_resolute_amd64/badge/icon)](https://build.ros2.org/job/Rdev__mola_academic_datasets__ubuntu_resolute_amd64/) | [![Version](https://img.shields.io/ros/v/rolling/mola_academic_datasets)](https://index.ros.org/?search_packages=true&pkgs=mola_academic_datasets) |
 
@@ -87,7 +86,7 @@ cmake --build build
 ## Dependencies
 
 - [MOLA core](https://github.com/MOLAorg/mola) (`mola_kernel`, `mola_yaml`, etc.)
-- [MRPT](https://github.com/MRPT/mrpt) ≥ 2.15.0
+- [MRPT](https://github.com/MRPT/mrpt) 3.x (`mrpt3` in ROS 2; MRPT 2.x is not supported)
 - ROS 2 Humble / Jazzy / Rolling (optional, for ROS 2 integration)
 
 ## Individual package build status
