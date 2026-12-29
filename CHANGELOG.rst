@@ -2,6 +2,9 @@
 Changelog for package mola_input_kitti_dataset
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+3.2.1 (2026-12-29)
+------------------
+
 3.2.0 (2026-12-29)
 ------------------
 * Merge pull request `#8 <https://github.com/MOLAorg/mola_academic_datasets/issues/8>`_ from MOLAorg/feat/kitti-vertical-angle-param
